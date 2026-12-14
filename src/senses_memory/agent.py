@@ -50,6 +50,20 @@ class MemoryAgent:
         self.hierarchy.build_levels(max_level=self.max_levels)
         return atoms
 
+    def on_sensory_event(self, event: dict) -> Atom:
+        """Explicitly persist one validated Cortex event as provenance-only memory.
+
+        This is opt-in: sensory events are never ingested automatically. The adapter
+        stores metadata and searchable summaries, not referenced media payloads.
+        """
+        from .sensory import sensory_event_to_atom
+
+        atom = sensory_event_to_atom(event)
+        self.store.add([atom])
+        self.hierarchy.add_atoms([atom])
+        self.hierarchy.build_levels(max_level=self.max_levels)
+        return atom
+
     def on_session_start(self, query_hint: str = "") -> TraversalResult:
         """Load relevant representatives into the session primer."""
         return self.memory_search(query_hint or "session start", budget=self.default_budget)
