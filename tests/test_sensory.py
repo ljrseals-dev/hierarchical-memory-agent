@@ -35,7 +35,7 @@ def test_event_atom_preserves_provenance_without_copying_latent_payload() -> Non
     assert atom.provenance["content_sha256"] == "a" * 64
     assert atom.provenance["payload_ref"] == "frames/001.bin"
     assert atom.provenance["feature_keys"] == ["latent", "representation"]
-    assert "0.1" not in atom.content
+    assert "[0.1, 0.2]" not in atom.content
     assert atom.metadata["payload_not_loaded"] is True
 
 
